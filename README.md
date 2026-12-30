@@ -16,11 +16,11 @@ Grab the latest installer from the [Releases page](../../releases/latest):
 | --- | --- |
 | Ubuntu / Debian / Linux Mint | [`folderflow_1.0.1_all.deb`](../../releases/latest/download/folderflow_1.0.1_all.deb) |
 | Any Linux (Arch, Fedora, openSUSE, …) | [`folderflow_1.0.1_anylinux.tar.gz`](../../releases/latest/download/folderflow_1.0.1_anylinux.tar.gz) |
-| Windows 10/11 | [`folderflow_1.0.1_windows.zip`](../../releases/latest/download/folderflow_1.0.1_windows.zip) |
 
-Rebuild them anytime from the source tree with `./packaging/build-deb.sh`,
-`./packaging/build-tarball.sh` and `./packaging/build-windows.sh`
-(output goes to `dist/`).
+Rebuild them anytime from the source tree with `./packaging/build-deb.sh`
+and `./packaging/build-tarball.sh` (output goes to `dist/`).
+A Windows zip can also be built from source with
+`./packaging/build-windows.sh` — it is not published as a release asset yet.
 
 ### Debian / Ubuntu (.deb package)
 
@@ -93,12 +93,15 @@ sudo ./install.sh       # system-wide install → /usr/local/bin/flow
 
 Only requirement: `python3` (version 3.8 or newer). No pip, no internet.
 
-### Option C — Windows (zip)
+### Option C — Windows (from source, no release asset yet)
 
-Download `folderflow_1.0.1_windows.zip` from Releases and extract it
-anywhere. Requirement: Python 3.8+ from
-[python.org](https://www.python.org/downloads/) with **"Add python.exe
-to PATH"** ticked during setup. No pip packages needed.
+There is no published Windows installer for now. To run FolderFlow on
+Windows, clone the repo (or build the zip yourself with
+`./packaging/build-windows.sh` on Linux/macOS). Requirement: Python
+3.8+ from [python.org](https://www.python.org/downloads/) with
+**"Add python.exe to PATH"** ticked during setup. No pip packages needed.
+
+From a clone, after building/extracting the zip:
 
 ```bat
 :: Option 1 (recommended): install the `flow` command (per-user, no admin)
