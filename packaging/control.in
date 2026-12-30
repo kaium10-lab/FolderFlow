@@ -1,0 +1,17 @@
+Package: folderflow
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.8)
+Installed-Size: @SIZE@
+Maintainer: abdulkaium <abdulkaium@localhost>
+Description: clean local file manager and media server
+ FolderFlow turns any folder into a modern web file manager with a single
+ command. Browse folders, stream videos with instant seeking using HTTP
+ Range requests, preview images and audio, search recursively, and
+ download files with one click. It has zero dependencies beyond the
+ Python standard library and includes a responsive dark/light UI.
+ .
+ Run "flow" inside any folder to share it on port 8080, or use
+ "flow -p PORT" to pick a different port.

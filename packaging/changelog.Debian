@@ -1,0 +1,10 @@
+folderflow (1.0.0) unstable; urgency=medium
+
+  * Initial release of FolderFlow.
+  * Clean file-manager UI with folder tree, list/grid views, sorting,
+    type filters, recursive search and bulk download.
+  * Range streaming for video/audio seeking in the built-in player.
+  * One-click downloads with Content-Disposition attachment headers.
+  * "flow" command with -p/--port flag to share any folder.
+
+ -- abdulkaium <abdulkaium@localhost>  Wed, 30 Dec 2026 21:20:00 +0600

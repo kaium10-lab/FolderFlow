@@ -1,0 +1,29 @@
+#!/bin/sh
+# FolderFlow launcher ("flow" command).
+# Works for:
+#   - the system package        /usr/bin/flow            -> /usr/lib/folderflow
+#   - a prefix install          ~/.local/bin/flow        -> ~/.local/lib/folderflow
+#                               /usr/local/bin/flow      -> /usr/local/lib/folderflow
+#   - running ./flow straight from an extracted portable tarball
+
+SELF=$(readlink -f "$0" 2>/dev/null || printf '%s' "$0")
+HERE=$(dirname "$SELF")
+PREFIX=$(dirname "$HERE")
+
+if [ -f "$PREFIX/lib/folderflow/server.py" ]; then
+    APP="$PREFIX/lib/folderflow/server.py"
+elif [ -f "$HERE/server.py" ]; then
+    APP="$HERE/server.py"
+elif [ -f /usr/lib/folderflow/server.py ]; then
+    APP=/usr/lib/folderflow/server.py
+else
+    echo "flow: application files not found (expected /usr/lib/folderflow/server.py)" >&2
+    exit 1
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "flow: python3 is required but was not found in PATH" >&2
+    exit 1
+fi
+
+exec python3 "$APP" "$@"

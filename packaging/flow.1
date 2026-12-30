@@ -1,0 +1,68 @@
+.TH FLOW 1 "December 2026" "FolderFlow 1.0.0" "User Commands"
+.SH NAME
+flow \- FolderFlow: serve any folder as a clean web file manager with video streaming and downloads
+.SH SYNOPSIS
+.B flow
+.RI [ OPTIONS ]
+.RI [ DIRECTORY ]
+.SH DESCRIPTION
+.B flow
+starts the FolderFlow local web server, sharing the current working
+directory (or
+.IR DIRECTORY ,
+if given) through a modern file-manager interface.
+Open the printed address in a browser to browse folders, stream videos
+with instant seeking (HTTP Range requests), preview images and audio,
+and download files with one click.
+.PP
+The server listens on all network interfaces by default, so other devices
+on the same Wi-Fi/LAN can open the printed
+.B Network
+address too.
+.PP
+Press
+.B Ctrl+C
+in the terminal to stop the server.
+.SH OPTIONS
+.TP
+.BR \-p ", " \-\-port " " \fIPORT\fR
+Listen on
+.I PORT
+instead of the default 8080.
+.TP
+.BR \-\-host " " \fIADDR\fR
+Bind to
+.I ADDR
+instead of 0.0.0.0 (all interfaces). Use 127.0.0.1 to allow only this computer.
+.TP
+.BR \-V ", " \-\-version
+Print the FolderFlow version and exit.
+.TP
+.BR \-h ", " \-\-help
+Show a short help message and exit.
+.SH EXAMPLES
+.TP
+.B flow
+Share the current folder on http://localhost:8080/.
+.TP
+.B flow \-p 9000
+Share the current folder on port 9000.
+.TP
+.B flow ~/Videos \-p 81
+Share the Videos folder on port 81.
+.TP
+.B flow /run/media/$USER/New\\ Volume2/server \-p 8080
+Share a specific folder (quote paths that contain spaces).
+.SH FILES
+.TP
+.I /usr/lib/folderflow/server.py
+The FolderFlow server application.
+.TP
+.I /usr/lib/folderflow/static/
+The web interface (HTML, CSS, JavaScript, icons).
+.SH NOTES
+For folders you do not want to expose on the local network, bind the
+server to localhost only:
+.B flow --host 127.0.0.1 --port 8080
+.SH AUTHOR
+abdulkaium.
