@@ -26,7 +26,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
@@ -126,6 +126,8 @@ def quote_path(path):
 
 def normalize_url_path(raw):
     """Turn a decoded URL path into a clean posix absolute path ('/a/b')."""
+    # Accept Windows-style separators in pasted/manual URLs too.
+    raw = raw.replace("\\", "/")
     trailing = raw.endswith("/")
     parts = []
     for part in raw.split("/"):
@@ -142,6 +144,20 @@ def normalize_url_path(raw):
     return path
 
 
+def is_within(root, target):
+    """True if target is root or inside it (case-insensitive on Windows)."""
+    try:
+        target.relative_to(root)
+        return True
+    except ValueError:
+        pass
+    if os.name == "nt":
+        base = os.path.normcase(str(root)).rstrip("\\/")
+        cand = os.path.normcase(str(target))
+        return cand == base or cand.startswith(base + os.sep)
+    return False
+
+
 def resolve_safe(root, url_path):
     """Resolve a decoded url path inside root. Returns Path or None."""
     if "\x00" in url_path:
@@ -151,9 +167,7 @@ def resolve_safe(root, url_path):
         target = (root / rel).resolve()
     except (OSError, RuntimeError):
         return None
-    try:
-        target.relative_to(root)
-    except ValueError:
+    if not is_within(root, target):
         return None
     return target
 
@@ -446,8 +460,9 @@ class FlowHandler(BaseHTTPRequestHandler):
             return self.send_api_error(400, "Bad request")
         try:
             target = (STATIC_DIR / rel).resolve()
-            target.relative_to(STATIC_DIR)
-        except (ValueError, OSError, RuntimeError):
+        except (OSError, RuntimeError):
+            return self.send_api_error(404, "Not found")
+        if not is_within(STATIC_DIR, target):
             return self.send_api_error(404, "Not found")
         if not target.is_file():
             return self.send_api_error(404, "Not found")
@@ -564,6 +579,14 @@ def lan_addresses():
 
 
 def main():
+    # Windows consoles may use a legacy code page; avoid crashes when the
+    # shared folder or a file name contains non-ASCII characters.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
     parser = argparse.ArgumentParser(
         prog="flow",
         description="FolderFlow - serve any folder as a clean web file manager with video streaming and downloads.",

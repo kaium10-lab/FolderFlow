@@ -14,16 +14,18 @@ Grab the latest installer from the [Releases page](../../releases/latest):
 
 | Platform | Installer |
 | --- | --- |
-| Ubuntu / Debian / Linux Mint | [`folderflow_1.0.0_all.deb`](../../releases/latest/download/folderflow_1.0.0_all.deb) |
-| Any Linux (Arch, Fedora, openSUSE, …) | [`folderflow_1.0.0_anylinux.tar.gz`](../../releases/latest/download/folderflow_1.0.0_anylinux.tar.gz) |
+| Ubuntu / Debian / Linux Mint | [`folderflow_1.0.1_all.deb`](../../releases/latest/download/folderflow_1.0.1_all.deb) |
+| Any Linux (Arch, Fedora, openSUSE, …) | [`folderflow_1.0.1_anylinux.tar.gz`](../../releases/latest/download/folderflow_1.0.1_anylinux.tar.gz) |
+| Windows 10/11 | [`folderflow_1.0.1_windows.zip`](../../releases/latest/download/folderflow_1.0.1_windows.zip) |
 
-Rebuild them anytime from the source tree with `./packaging/build-deb.sh`
-and `./packaging/build-tarball.sh` (output goes to `dist/`).
+Rebuild them anytime from the source tree with `./packaging/build-deb.sh`,
+`./packaging/build-tarball.sh` and `./packaging/build-windows.sh`
+(output goes to `dist/`).
 
 ### Debian / Ubuntu (.deb package)
 
 ```bash
-sudo apt install ./folderflow_1.0.0_all.deb
+sudo apt install ./folderflow_1.0.1_all.deb
 ```
 
 After installing, open **any folder** in a terminal and run:
@@ -60,27 +62,27 @@ download the installer there, or copy it from the `dist/` folder (after a
 local build) with a USB drive / `scp`:
 
 ```bash
-scp dist/folderflow_1.0.0_all.deb user@other-pc:~
+scp dist/folderflow_1.0.1_all.deb user@other-pc:~
 ```
 
 ### Option A — Ubuntu / Debian / Linux Mint (recommended, offline)
 
 ```bash
-sudo apt install ./folderflow_1.0.0_all.deb
+sudo apt install ./folderflow_1.0.1_all.deb
 flow                  # from any folder
 ```
 
 The `.deb` is `Architecture: all`, so it works on both amd64 and arm64.
-If you only have `dpkg`, use `sudo dpkg -i ./folderflow_1.0.0_all.deb`
+If you only have `dpkg`, use `sudo dpkg -i ./folderflow_1.0.1_all.deb`
 followed by `sudo apt -f install` if it asks for dependencies (only `python3`).
 
 ### Option B — any other Linux (Arch, Fedora, openSUSE, …) or no sudo
 
-Download `folderflow_1.0.0_anylinux.tar.gz` from Releases and extract it:
+Download `folderflow_1.0.1_anylinux.tar.gz` from Releases and extract it:
 
 ```bash
-tar -xzf folderflow_1.0.0_anylinux.tar.gz
-cd folderflow-1.0.0
+tar -xzf folderflow_1.0.1_anylinux.tar.gz
+cd folderflow-1.0.1
 
 ./install.sh            # per-user install → ~/.local/bin/flow (no sudo)
 # or
@@ -91,7 +93,33 @@ sudo ./install.sh       # system-wide install → /usr/local/bin/flow
 
 Only requirement: `python3` (version 3.8 or newer). No pip, no internet.
 
-### Option C — run from source (clone)
+### Option C — Windows (zip)
+
+Download `folderflow_1.0.1_windows.zip` from Releases and extract it
+anywhere. Requirement: Python 3.8+ from
+[python.org](https://www.python.org/downloads/) with **"Add python.exe
+to PATH"** ticked during setup. No pip packages needed.
+
+```bat
+:: Option 1 (recommended): install the `flow` command (per-user, no admin)
+install.bat
+:: then open a NEW terminal and, from any folder:
+flow                  share this folder on http://localhost:8080
+flow -p 9000          share this folder on port 9000
+flow C:\Videos -p 81  share a specific folder on a specific port
+
+:: Option 2: no install - copy "Share This Folder.bat" into any folder
+:: (after install.bat) and double-click it there to share that folder.
+
+:: Option 3: run from the extracted folder without installing
+flow.bat -p 9000
+```
+
+Uninstall with `uninstall.bat` from the extracted zip. On first run,
+allow Python through the Windows Firewall prompt (Private network) if
+you want to open FolderFlow from your phone on the same Wi-Fi.
+
+### Option D — run from source (clone)
 
 ```bash
 git clone https://github.com/kaium10-lab/FolderFlow.git
@@ -99,8 +127,8 @@ cd FolderFlow
 python3 server.py -p 8080
 ```
 
-Works on Linux and macOS. On Windows, install Python 3 from python.org and run
-`python server.py` inside the folder; the browser UI is identical.
+Works on Linux, macOS and Windows (see the Windows zip above); the browser
+UI is identical everywhere.
 
 ## Features
 
@@ -135,13 +163,19 @@ project/
 ├── packaging/
 │   ├── build-deb.sh     # Builds dist/folderflow_<version>_all.deb
 │   ├── build-tarball.sh # Builds dist/folderflow_<version>_anylinux.tar.gz
-│   ├── flow             # `flow` launcher script
+│   ├── build-windows.sh # Builds dist/folderflow_<version>_windows.zip
+│   ├── flow             # `flow` launcher script (Linux)
+│   ├── flow.bat         # `flow` launcher (Windows)
+│   ├── Share This Folder.bat
+│   ├── install.bat      # Windows installer (per-user, adds flow to PATH)
+│   ├── uninstall.bat    # Windows uninstaller
+│   ├── WINDOWS-README.txt
 │   ├── install.sh       # Portable installer used by the tarball
 │   ├── flow.1           # Man page (man flow)
 │   ├── control.in       # Debian control template
 │   ├── copyright        # Debian copyright file
 │   └── changelog.Debian
-├── dist/                # Built packages (.deb + portable .tar.gz)
+├── dist/                # Built packages (.deb + .tar.gz + Windows .zip)
 └── README.md
 ```
 
