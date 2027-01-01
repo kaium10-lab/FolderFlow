@@ -64,11 +64,24 @@ Press `Ctrl+C` in Termux to stop FolderFlow.
 rm -rf ~/FolderFlow $PREFIX/lib/folderflow $PREFIX/bin/flow
 ```
 
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `flow: command not found` | Open a **new** Termux session, or run `export PATH="$PATH:$PREFIX/bin"` |
+| `python3: command not found` | Run `pkg install python` first |
+| `folderflow/server.py: No such file` | Run `bash termux-setup.sh` from inside the extracted FolderFlow folder |
+| Port 8080 busy / in use | Use `flow -p 9000` or another port |
+| Can't open from phone browser | Make sure you're using `http://localhost:8080/` (not `http://127.0.0.1` if Chrome redirects) |
+| Server stops when Termux closes | Keep Termux open in the background; press `Ctrl+C` to stop manually |
+| Can't access from PC on same Wi-Fi | Termux prints a Network address like `http://192.168.x.x:8080/` — open that from your PC |
+
 ## Notes
 
 - The first time you share on Wi-Fi, Android may ask for permission — allow
   it for your local network.
-- Termux keeps running in the background only while the app is open; close
-  Termux (or press Ctrl+C) to stop the server and save battery.
+- Termux keeps running only while the app is open; close Termux (or press
+  Ctrl+C) to stop the server and save battery.
 - Large video files (3 GB+) stream fine — seek anywhere using the built-in
   player (HTTP Range support).
+
